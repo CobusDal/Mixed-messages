@@ -1,60 +1,37 @@
-// index.js
+// index.js (CommonJS)
+const fs = require('fs');
+const path = require('path');
+const { buildFullRoutine } = require('./generator');
 
-import { pick, buildBreak } from './generator.js';
+// -------- CLI args --------
+const args = process.argv.slice(2);
+const hasFlag = f => args.includes(f);
+const getFlag = key => {
+  const i = args.indexOf(key);
+  return i !== -1 ? args[i + 1] : undefined;
+};
 
+const noEquipment = hasFlag('--no-equipment');
+const walkFlag = (getFlag('--walk') || 'yes').toLowerCase();
+const walk = walkFlag !== 'no';
+const breaks = Number(getFlag('--breaks')) || 3;
+const seedVal = getFlag('--seed'); // string or number ok
+const outPath = getFlag('--out');
 
+// -------- Build --------
+const output = buildFullRoutine({
+  breaks,
+  walk,
+  noEquipment,
+  seed: seedVal
+});
 
-// Cue libraries
-const postureCues = [
-  "Sit upright with feet flat on the ground.",
-  "Uncross your legs and rest both feet evenly.",
-  "Gently draw shoulders back and down.",
-  "Adjust screen height so your eyes meet the top third.",
-  "Let your jaw unclench and rest naturally."
-];
+// -------- Print --------
+console.log(output);
 
-const breathingCues = [
-  "Inhale slowly through your nose for 4 seconds.",
-  "Exhale gently through pursed lips for 6 seconds.",
-  "Notice the air moving at the tip of your nose.",
-  "Pause at the top of your breath, then release smoothly.",
-  "Keep shoulders relaxed while you breathe."
-];
-
-const mobilityCues = [
-  "Slowly turn your head left, pause, then right.",
-  "Shrug your shoulders up and roll them back.",
-  "Open your chest by interlacing fingers behind your back.",
-  "Reach arms overhead and stretch gently upward.",
-  "Twist gently at the waist, looking over your shoulder."
-];
-
-const microRoutineCues = [
-  "Stand up from your desk.",
-  "Walk slowly for 30 seconds.",
-  "Do 5 gentle squats.",
-  "Roll down through your spine and return to standing.",
-  "Shake out your arms and hands."
-];
-
-// Function to build full routine: 3 breaks + 1 micro routine
-function buildFullRoutine() {
-  const routine = [];
-
-  // 3 short breaks (mix of posture, breathing, mobility)
-  for (let i = 1; i <= 3; i++) {
-    routine.push(`--- Break ${i} ---`);
-    routine.push(...buildBreak([...postureCues, ...breathingCues, ...mobilityCues], 3));
-  }
-
-  // Micro routine
-  routine.push("--- Micro Routine ---");
-  routine.push(...buildBreak(microRoutineCues, 4));
-
-  return routine;
+// -------- Optional save to file --------
+if (outPath) {
+  const outAbs = path.resolve(process.cwd(), outPath);
+  fs.writeFileSync(outAbs, output + '\n', 'utf8');
+  console.log(`\nSaved to: ${outAbs}`);
 }
-
-// Run program
-const routine = buildFullRoutine();
-console.log("Back Pain Relief Cues for Programmers\n");
-routine.forEach(step => console.log("• " + step));

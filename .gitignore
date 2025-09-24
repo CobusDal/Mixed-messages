@@ -1,0 +1,9 @@
+# dependencies
+/node_modules
+
+# OS / Editor files
+.DS_Store
+*.log
+
+# generated routines
+routine.txt

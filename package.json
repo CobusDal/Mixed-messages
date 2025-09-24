@@ -1,10 +1,16 @@
 {
-  "name": "mixed-messages-back-pain-cues",
-  "version": "1.1.0",
-  "type": "module",
+  "name": "mixed-messages-back-breaks",
+  "version": "1.2.0",
+  "description": "Clinical, gentle back-pain relief cues for programmers: 3 short breaks + 1 micro routine",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "MIT",
   "scripts": {
     "start": "node index.js",
-    "noprops": "node index.js --no-props",
-    "no-walk": "node index.js --walk no"
+    "noprops": "node index.js --no-equipment",
+    "no-walk": "node index.js --walk no",
+    "breaks5": "node index.js --breaks 5",
+    "seeded": "node index.js --seed 42",
+    "save": "node index.js --out routine.txt"
   }
 }
