@@ -1,0 +1,10 @@
+{
+  "name": "mixed-messages-back-pain-cues",
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "noprops": "node index.js --no-props",
+    "no-walk": "node index.js --walk no"
+  }
+}
